@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class ProfilAvatar extends StatelessWidget {
-  const ProfilAvatar({
+class Logo extends StatelessWidget {
+  const Logo({
     super.key,
 });
 
