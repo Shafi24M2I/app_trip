@@ -27,8 +27,7 @@ class _HomepageState extends State<Homepage> {
     'Bangkok',
     'Lisboa',
     'Buenos Aires',
-    'Cape Town',
-  ];
+    'Cape Town',  ];
 
   final List<int> colorCodes = <int>[600, 500, 400, 300, 200, 100];
 
