@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:app_trip/widgets/custom_navigation.dart';
 import 'package:app_trip/widgets/logo.dart';
+import 'package:app_trip/screens/page_detail.dart';
+// importer la page détail
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -27,7 +29,8 @@ class _HomepageState extends State<Homepage> {
     'Bangkok',
     'Lisboa',
     'Buenos Aires',
-    'Cape Town',  ];
+    'Cape Town',
+  ];
 
   final List<int> colorCodes = <int>[600, 500, 400, 300, 200, 100];
 
@@ -42,12 +45,10 @@ class _HomepageState extends State<Homepage> {
           setState(() => currentPageIndex = index);
         },
       ),
-
       body: <Widget>[
-        /// Header + Searchbar + Liste
         Column(
           children: [
-            /// Header
+            // Header
             Container(
               height: 75,
               color: Colors.orange,
@@ -71,8 +72,6 @@ class _HomepageState extends State<Homepage> {
                       Icon(Icons.favorite, color: Colors.black87),
                     ],
                   ),
-
-                  /// Button Login (header)
                   ElevatedButton(
                     onPressed: () {
                       setState(() {
@@ -82,8 +81,7 @@ class _HomepageState extends State<Homepage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.black87,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 12),
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
@@ -96,8 +94,7 @@ class _HomepageState extends State<Homepage> {
                 ],
               ),
             ),
-
-            /// Searchbar
+            // Searchbar
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
               child: SearchAnchor(
@@ -119,41 +116,46 @@ class _HomepageState extends State<Homepage> {
                     },
                   );
                 },
-                /// Filtrer par ville (amélioration)
                 suggestionsBuilder: (context, controller) => const <Widget>[],
               ),
             ),
-
             const SizedBox(height: 14),
-
-            /// Liste de villes
+            // Liste de villes
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.all(8),
                 itemCount: entries.length,
                 itemBuilder: (BuildContext context, int index) {
-                  return Container(
-                    height: 50,
-                    color: Colors.amber[colorCodes[index % colorCodes.length]],
-                    child: Center(
-                      child: Text(
-                        entries[index],
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
+                  return InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CardExamplePage(city: entries[index]),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      height: 50,
+                      color: Colors.amber[colorCodes[index % colorCodes.length]],
+                      child: Center(
+                        child: Text(
+                          entries[index],
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
                     ),
                   );
                 },
-                separatorBuilder: (BuildContext context, int index) =>
-                const Divider(height: 1),
+                separatorBuilder: (BuildContext context, int index) => const Divider(height: 1),
               ),
             ),
           ],
         ),
-
-        /// Profil
+        // Profil
         Card(
           shadowColor: Colors.transparent,
           margin: const EdgeInsets.all(8.0),
@@ -163,8 +165,7 @@ class _HomepageState extends State<Homepage> {
             ),
           ),
         ),
-
-        /// S´inscrire
+        // S’inscrire
         Card(
           shadowColor: Colors.transparent,
           margin: const EdgeInsets.all(8.0),
