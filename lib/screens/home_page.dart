@@ -167,13 +167,14 @@ class _HomepageState extends State<Homepage> {
 
         /// S´inscrire
         Card(
+          elevation: 0,
           shadowColor: Colors.transparent,
           margin: const EdgeInsets.all(8.0),
-          child: SizedBox.expand(
-            child: Center(
-              child: Text('S’inscrire', style: theme.textTheme.titleLarge),
-            ),
-          ),
+    child: ListTile(
+    title: Text('S’inscrire', style: theme.textTheme.titleLarge),
+    trailing: const Icon(Icons.chevron_right),
+    onTap: () => Navigator.pushNamed(context, '/signup'),
+    ),
         ),
       ][currentPageIndex],
     );
