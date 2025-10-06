@@ -1,4 +1,5 @@
 import 'package:app_trip/screens/home_page.dart';
+import 'package:app_trip/screens/login_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -13,7 +14,11 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'App World Trip',
-      home: Homepage(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const Homepage(),
+        '/login': (context) => const LoginPage(),
+      },
     );
   }
 }
