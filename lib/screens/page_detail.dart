@@ -101,7 +101,8 @@ class _ReviewCardState extends State<ReviewCard> {
         children: [
           Card(
             margin: const EdgeInsets.all(20),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15)),
             elevation: 8,
             clipBehavior: Clip.hardEdge,
             child: Padding(
@@ -115,7 +116,8 @@ class _ReviewCardState extends State<ReviewCard> {
                   const SizedBox(height: 10),
                   Text(
                     "Découvrez ${widget.city} ! 🌄",
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 10),
                   if (_reviews.isNotEmpty)
@@ -124,7 +126,8 @@ class _ReviewCardState extends State<ReviewCard> {
                       children: [
                         buildStars(_averageRating().round()),
                         const SizedBox(width: 10),
-                        Text("${_averageRating().toStringAsFixed(1)} / 5 (${_reviews.length} avis)"),
+                        Text("${_averageRating().toStringAsFixed(
+                            1)} / 5 (${_reviews.length} avis)"),
                       ],
                     ),
                   Row(
