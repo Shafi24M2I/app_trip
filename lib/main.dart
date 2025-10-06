@@ -1,5 +1,6 @@
 import 'package:app_trip/screens/home_page.dart';
 import 'package:app_trip/screens/login_page.dart';
+import 'package:app_trip/screens/signup_page.dart';
 import 'package:flutter/material.dart';
 
 void main() {
