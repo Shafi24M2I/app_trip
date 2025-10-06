@@ -51,7 +51,7 @@ class _HomepageState extends State<Homepage> {
             // Header
             Container(
               height: 75,
-              color: Colors.orange,
+              color: Colors.amber,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -76,6 +76,7 @@ class _HomepageState extends State<Homepage> {
                     onPressed: () {
                       setState(() {
                         currentPageIndex = 2;
+                        Navigator.pushNamed(context, '/login');
                       });
                     },
                     style: ElevatedButton.styleFrom(
