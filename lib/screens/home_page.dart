@@ -1,8 +1,8 @@
+import 'package:app_trip/screens/signup_page.dart';
 import 'package:flutter/material.dart';
 import 'package:app_trip/widgets/custom_navigation.dart';
 import 'package:app_trip/widgets/logo.dart';
 import 'package:app_trip/screens/page_detail.dart';
-// importer la page détail
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -48,7 +48,7 @@ class _HomepageState extends State<Homepage> {
       body: <Widget>[
         Column(
           children: [
-            // Header
+            /// Header
             Container(
               height: 75,
               color: Colors.amber,
@@ -121,7 +121,7 @@ class _HomepageState extends State<Homepage> {
               ),
             ),
             const SizedBox(height: 14),
-            // Liste de villes
+            /// Liste de villes
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.all(8),
@@ -156,28 +156,27 @@ class _HomepageState extends State<Homepage> {
             ),
           ],
         ),
-        // Profil
+        /// Profile
         Card(
           shadowColor: Colors.transparent,
           margin: const EdgeInsets.all(8.0),
           child: SizedBox.expand(
             child: Center(
-              child: Text('Profil', style: theme.textTheme.titleLarge),
+              child: Text('Profile', style: theme.textTheme.titleLarge),
             ),
           ),
         ),
-        // S’inscrire
+        /// Signup
         Card(
           elevation: 0,
           shadowColor: Colors.transparent,
           margin: const EdgeInsets.all(8.0),
     child: ListTile(
-    title: Text('S’inscrire', style: theme.textTheme.titleLarge),
+    title: Text('Signup', style: theme.textTheme.titleLarge),
     trailing: const Icon(Icons.chevron_right),
-    onTap: () => Navigator.pushNamed(context, '/signup'),
-    ),
+      onTap: () => Navigator.pushNamed(context, '/signup'),
         ),
-      ][currentPageIndex],
+        )][currentPageIndex],
     );
   }
 }
