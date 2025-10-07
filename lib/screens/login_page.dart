@@ -6,16 +6,18 @@ class LoginPage extends StatefulWidget {
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
-
+///Validation formulaire
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _email = TextEditingController();
   final _password = TextEditingController();
 
+///Afficher/masquer password
   bool _obscure = true;
   bool _loading = false;
   String _message = '';
 
+///Pour libérer la memoire
   @override
   void dispose() {
     _email.dispose();
@@ -152,7 +154,9 @@ class _LoginPageState extends State<LoginPage> {
                         const SizedBox(height: 8),
 
                         OutlinedButton(
-                          onPressed: _loading ? null : () {},
+                          onPressed: _loading ? null : () {
+                            Navigator.pushNamed(context, '/signup');
+                          },
                           child: const Text('Create account', style: TextStyle(color: Colors.black),
                         ),
                         ),

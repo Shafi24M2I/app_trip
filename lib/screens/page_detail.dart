@@ -34,7 +34,7 @@ class _ReviewCardState extends State<ReviewCard> {
     String commentaire = _commentController.text.trim();
     if (_rating == 0 || commentaire.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Veuillez donner une note et un commentaire.")),
+        const SnackBar(content: Text("Please provide a rating and comment")),
       );
       return;
     }
@@ -48,7 +48,7 @@ class _ReviewCardState extends State<ReviewCard> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Merci pour votre avis !")),
+      const SnackBar(content: Text("Thank you for your feedback !")),
     );
   }
 
@@ -98,9 +98,9 @@ class _ReviewCardState extends State<ReviewCard> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
-        children: [
-          Card(
-            margin: const EdgeInsets.all(20),
+        children: [ Card(
+            color:Colors.white,
+            margin: const EdgeInsets.all(15),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(15)),
             elevation: 8,
@@ -115,7 +115,7 @@ class _ReviewCardState extends State<ReviewCard> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    "Découvrez ${widget.city} ! 🌄",
+                    "Discover ${widget.city} !",
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold),
                   ),
@@ -149,7 +149,7 @@ class _ReviewCardState extends State<ReviewCard> {
                   TextField(
                     controller: _commentController,
                     decoration: const InputDecoration(
-                      labelText: "Laissez un commentaire",
+                      labelText: "Insert a comment",
                       border: OutlineInputBorder(),
                     ),
                     maxLines: 2,
@@ -157,14 +157,16 @@ class _ReviewCardState extends State<ReviewCard> {
                   const SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: _submitReview,
-                    child: const Text("Envoyer"),
+                    style: ElevatedButton.styleFrom(
+    backgroundColor: Colors.amber,
+    foregroundColor: Colors.black),
+                    child: const Text("Send"),
                   ),
-                ],
+    ],
               ),
             ),
-          ),
-          if (_reviews.isNotEmpty) ...[
-            const Text(
+        ), if (_reviews.isNotEmpty) ...[
+        const Text(
               "Avis des utilisateurs :",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
