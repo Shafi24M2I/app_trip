@@ -25,12 +25,12 @@ class CustomNavigation extends StatelessWidget {
         NavigationDestination(
           icon: Icon(Icons.person_outline),
           selectedIcon: Icon(Icons.person),
-          label: 'Profil',
+          label: 'Profile',
         ),
         NavigationDestination(
           icon: Icon(Icons.login_outlined),
           selectedIcon: Icon(Icons.login),
-          label: 'S’inscrire',
+          label: 'Signup',
         ),
       ],
     );
