@@ -1,5 +1,6 @@
 import 'package:app_trip/screens/home_page.dart';
 import 'package:app_trip/screens/login_page.dart';
+import 'package:app_trip/screens/profile_page.dart';
 import 'package:app_trip/screens/signup_page.dart';
 import 'package:flutter/material.dart';
 
@@ -20,6 +21,7 @@ class MyApp extends StatelessWidget {
         '/': (context) => const Homepage(),
         '/login': (context) => const LoginPage(),
         '/signup': (context) => const SignUpPage(),
+        '/profile': (context) => const ProfilePage(),
       },
     );
   }

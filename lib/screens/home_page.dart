@@ -82,14 +82,20 @@ class _HomepageState extends State<Homepage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.black87,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
                     ),
                     child: const Text(
                       "Login",
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -121,6 +127,7 @@ class _HomepageState extends State<Homepage> {
               ),
             ),
             const SizedBox(height: 14),
+
             /// Liste de villes
             Expanded(
               child: ListView.separated(
@@ -132,13 +139,15 @@ class _HomepageState extends State<Homepage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => CardExamplePage(city: entries[index]),
+                          builder: (context) =>
+                              CardExamplePage(city: entries[index]),
                         ),
                       );
                     },
                     child: Container(
                       height: 50,
-                      color: Colors.amber[colorCodes[index % colorCodes.length]],
+                      color:
+                          Colors.amber[colorCodes[index % colorCodes.length]],
                       child: Center(
                         child: Text(
                           entries[index],
@@ -151,32 +160,37 @@ class _HomepageState extends State<Homepage> {
                     ),
                   );
                 },
-                separatorBuilder: (BuildContext context, int index) => const Divider(height: 1),
+                separatorBuilder: (BuildContext context, int index) =>
+                    const Divider(height: 1),
               ),
             ),
           ],
         ),
+
         /// Profile
         Card(
-          shadowColor: Colors.transparent,
-          margin: const EdgeInsets.all(8.0),
-          child: SizedBox.expand(
-            child: Center(
-              child: Text('Profile', style: theme.textTheme.titleLarge),
-            ),
+          elevation: 0,
+          margin: const EdgeInsets.all(8),
+          child: ListTile(
+            title: Text('Profile', style: theme.textTheme.titleLarge),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.pushNamed(context, '/profile'),
+
           ),
         ),
+
         /// Signup
         Card(
           elevation: 0,
           shadowColor: Colors.transparent,
           margin: const EdgeInsets.all(8.0),
-    child: ListTile(
-    title: Text('Signup', style: theme.textTheme.titleLarge),
-    trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.pushNamed(context, '/signup'),
+          child: ListTile(
+            title: Text('Signup', style: theme.textTheme.titleLarge),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.pushNamed(context, '/signup'),
+          ),
         ),
-        )][currentPageIndex],
+      ][currentPageIndex],
     );
   }
 }
