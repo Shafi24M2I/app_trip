@@ -1,4 +1,5 @@
 import 'package:app_trip/screens/signup_page.dart';
+import 'package:app_trip/widgets/viile_card.dart';
 import 'package:flutter/material.dart';
 import 'package:app_trip/widgets/custom_navigation.dart';
 import 'package:app_trip/widgets/logo.dart';
@@ -14,25 +15,41 @@ class Homepage extends StatefulWidget {
 class _HomepageState extends State<Homepage> {
   int currentPageIndex = 0;
 
-  /// Liste de villes
-  final List<String> entries = <String>[
-    'Paris',
-    'Tokyo',
-    'New York',
-    'Rio de Janeiro',
-    'Roma',
-    'Sydney',
-    'Barcelona',
-    'Londres',
-    'Los Angeles',
-    'Dubai',
-    'Bangkok',
-    'Lisboa',
-    'Buenos Aires',
-    'Cape Town',
-  ];
+  bool isLoading = false;
 
-  final List<int> colorCodes = <int>[600, 500, 400, 300, 200, 100];
+  /// Liste de villes
+  final List<_CityInfo> cities = [
+    _CityInfo(
+      name: 'Paris',
+      description: 'Arte, gastronomia e a icônica Torre Eiffel.',
+      imageUrl: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200',
+    ),
+    _CityInfo(
+      name: 'Tokyo',
+      description: 'Futurista e tradicional: templos e cultura pop.',
+      imageUrl: 'https://images.unsplash.com/photo-1549693578-d683be217e58?w=1200',
+    ),
+    _CityInfo(
+      name: 'New York',
+      description: 'Times Square, Central Park e muita energia.',
+      imageUrl: 'https://images.unsplash.com/photo-1549924231-f129b911e442?w=1200',
+    ),
+    _CityInfo(
+      name: 'Rio de Janeiro',
+      description: 'Praias, Pão de Açúcar e Cristo Redentor.',
+      imageUrl: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=1200',
+    ),
+    _CityInfo(
+      name: 'Rome',
+      description: 'Coliseu, história e sabores italianos.',
+      imageUrl: 'https://images.unsplash.com/photo-1509537256240-cc5f3673c9ff?w=1200',
+    ),
+    _CityInfo(
+      name: 'Sydney',
+      description: 'Opera House, praias e lifestyle australiano.',
+      imageUrl: 'https://images.unsplash.com/photo-1506482913430-8b6d6f3087c1?w=1200',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -131,37 +148,35 @@ class _HomepageState extends State<Homepage> {
             /// Liste de villes
             Expanded(
               child: ListView.separated(
-                padding: const EdgeInsets.all(8),
-                itemCount: entries.length,
-                itemBuilder: (BuildContext context, int index) {
-                  return InkWell(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              CardExamplePage(city: entries[index]),
-                        ),
-                      );
-                    },
-                    child: Container(
-                      height: 50,
-                      color:
-                          Colors.amber[colorCodes[index % colorCodes.length]],
-                      child: Center(
-                        child: Text(
-                          entries[index],
-                          style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                itemCount: isLoading ? 5 : cities.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  if (isLoading) {
+                    return const BigCityCardSkeleton();
+                  }
+                  final city = cities[index];
+                  return
+                    Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 560), // 480–600
+                          child:
+                          VilleCard(
+                            imageUrl: city.imageUrl,
+                            name: city.name,
+                            description: city.description,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => CardExamplePage(city: city.name),
+                                ),
+                              );
+                            },
                           ),
-                        ),
-                      ),
-                    ),
-                  );
+                        )
+                    );
                 },
-                separatorBuilder: (BuildContext context, int index) =>
-                    const Divider(height: 1),
               ),
             ),
           ],
@@ -194,3 +209,16 @@ class _HomepageState extends State<Homepage> {
     );
   }
 }
+
+class _CityInfo {
+  final String name;
+  final String description;
+  final String imageUrl;
+
+  _CityInfo({
+    required this.name,
+    required this.description,
+    required this.imageUrl,
+  });
+}
+
