@@ -130,50 +130,6 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
 
-            /// RGPD & Privacy
-            const SizedBox(height: 12),
-            Card(
-              child: Column(
-                children: [
-                  ///Route Privacy policy
-                  ListTile(
-                    leading: const Icon(Icons.privacy_tip_outlined),
-                    title: const Text('Privacy policy'),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const _PrivacyPage()),
-                    ),
-                  ),
-                  const Divider(height: 0),
-                  /// Status consent + manage
-                  ListTile(
-                    leading: Icon(
-                      _acceptedPrivacy ? Icons.check_circle_outline : Icons.error_outline,
-                      color: _acceptedPrivacy ? Colors.green : Colors.orange,
-                    ),
-                    title: const Text('Privacy consent'),
-                    subtitle: Text(_acceptedPrivacy
-                        ? 'Accepted (from onboarding)'
-                        : 'Not accepted yet'),
-                    trailing: TextButton(
-                      style: TextButton.styleFrom(foregroundColor: Colors.black),
-                      onPressed: () async {
-                        final result = await Navigator.push<bool>(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => ConsentManagePage(initialAccepted: _acceptedPrivacy),
-                          ),
-                        );
-                        if (result != null) {
-                          setState(() => _acceptedPrivacy = result);
-                        }
-                      },
-                      child: const Text('Manage'),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
             /// Logout
             const SizedBox(height: 24),
             FilledButton.tonal(
@@ -233,81 +189,6 @@ class ProfilePic extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Page privacy policy
-class _PrivacyPage extends StatelessWidget {
-  const _PrivacyPage();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Privacy policy')),
-      body: const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24.0),
-          child: Text('Policy content will be defined later.'),
-        ),
-      ),
-    );
-  }
-}
-
-/// Page mock for consent manage
-class ConsentManagePage extends StatefulWidget {
-  const ConsentManagePage({super.key, required this.initialAccepted});
-  final bool initialAccepted;
-
-  @override
-  State<ConsentManagePage> createState() => _ConsentManagePageState();
-}
-
-class _ConsentManagePageState extends State<ConsentManagePage> {
-  late bool _accepted;
-
-  @override
-  void initState() {
-    super.initState();
-    _accepted = widget.initialAccepted;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Manage consent')),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-                  'Here you can review or revoke your consent.',
-            ),
-            const SizedBox(height: 16),
-            SwitchListTile(
-              title: const Text('I accept the Privacy Policy'),
-              value: _accepted,
-              onChanged: (v) => setState(() => _accepted = v),
-            ),
-            const Spacer(),
-            Row(
-              children: [
-                OutlinedButton(
-                  onPressed: () => Navigator.pop(context, widget.initialAccepted),
-                  child: const Text('Cancel'),
-                ),
-                const SizedBox(width: 12),
-                FilledButton(
-                  onPressed: () => Navigator.pop(context, _accepted),
-                  child: const Text('Save'),
-                ),
-              ],
-            ),
-          ],
-        ),
       ),
     );
   }
