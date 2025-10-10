@@ -19,6 +19,10 @@ class _SignUpPageState extends State<SignUpPage> {
   bool _obscure2 = true;
   bool _loading = false;
 
+  ///Checkbox rgpd
+  bool _acceptedPrivacy = false;
+  bool _privacyTouched = false;
+
   ///Pour libérer la mémoire
   @override
   void dispose() {
@@ -158,6 +162,26 @@ class _SignUpPageState extends State<SignUpPage> {
                           },
                         ),
                         const SizedBox(height: 16),
+
+                        ///RGPD
+                        CheckboxListTile(
+                          value: _acceptedPrivacy,
+                          onChanged: (v) => setState(() {
+                            _acceptedPrivacy = v ?? false;
+                            _privacyTouched = true;
+                          }),
+                          controlAffinity: ListTileControlAffinity.leading,
+                          title: Row(
+                            children: const [
+                              Text('I accept the Privacy Policy'),
+                              SizedBox(width: 6),
+                              Text('*', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                            ],
+                          ),
+                          subtitle: (!_acceptedPrivacy && _privacyTouched)
+                              ? const Text('Required to create an account', style: TextStyle(color: Colors.red))
+                              : null,
+                        ),
 
                         /// Button créer compte
                         FilledButton(
