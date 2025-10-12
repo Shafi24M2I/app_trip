@@ -1,5 +1,5 @@
 import 'package:app_trip/screens/signup_page.dart';
-import 'package:app_trip/widgets/viile_card.dart';
+import 'package:app_trip/widgets/ville_card.dart';
 import 'package:flutter/material.dart';
 import 'package:app_trip/widgets/custom_navigation.dart';
 import 'package:app_trip/widgets/logo.dart';
