@@ -7,7 +7,6 @@ class CustomNavigation extends StatelessWidget {
     this.selectedIndex = 0,
     this.onDestinationSelected,
   });
-
   final int selectedIndex;
   final ValueChanged<int>? onDestinationSelected;
 
