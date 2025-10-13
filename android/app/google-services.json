@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "545335992317",
+    "project_id": "app-traveltop",
+    "storage_bucket": "app-traveltop.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:545335992317:android:35cc97e41a9380893f0394",
+        "android_client_info": {
+          "package_name": "com.fr.app_trip"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNjpE-wzy27NuLuQlRQAqNlfqAgnrwV2U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
