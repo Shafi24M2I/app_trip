@@ -172,8 +172,21 @@ class _SignUpPageState extends State<SignUpPage> {
                           }),
                           controlAffinity: ListTileControlAffinity.leading,
                           title: Row(
-                            children: const [
-                              Text('I accept the Privacy Policy'),
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  'I accept the Privacy Policy',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF212121),
+                                    fontFamily: 'Roboto',
+                                  ),
+                                ),
+                              ),
+                              const
                               SizedBox(width: 6),
                               Text('*', style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
                             ],
