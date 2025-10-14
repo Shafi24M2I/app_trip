@@ -3,8 +3,7 @@ import 'package:app_trip/services/auth_service.dart';
 import 'package:app_trip/screens/page_detail.dart';
 import 'package:app_trip/screens/profile_page.dart';
 import 'package:app_trip/screens/signup_page.dart';
-import 'package:app_trip/widgets/custom_navigation.dart';
-import 'package:app_trip/widgets/logo.dart';
+import 'package:app_trip/widgets/main_layout.dart';
 import 'package:app_trip/widgets/ville_card.dart';
 
 class Homepage extends StatefulWidget {
@@ -16,6 +15,7 @@ class Homepage extends StatefulWidget {
 
 class _HomepageState extends State<Homepage> {
   int currentPageIndex = 0;
+
   bool isLoading = false;
 
   final user = AuthService.instance.currentUser;
@@ -68,6 +68,11 @@ class _HomepageState extends State<Homepage> {
     final userName = currentUser?.displayName ??
         currentUser?.email?.split('@').first ??
         'Voyageur';
+    final pages = [
+      _buildHomeContent(),
+      const ProfilePage(),
+      const SignUpPage(),
+    ];
 
     return Scaffold(
       bottomNavigationBar: CustomNavigation(
@@ -222,6 +227,62 @@ class _HomepageState extends State<Homepage> {
         /// Signup
         const SignUpPage(),
       ][currentPageIndex],
+    return MainLayout(
+      currentIndex: currentPageIndex,
+      onTabSelected: (index) => setState(() => currentPageIndex = index),
+      child: pages[currentPageIndex],
+    );
+  }
+
+  Widget _buildHomeContent() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: SearchBar(
+            hintText: "Search...",
+            leading: const Icon(Icons.search),
+            onSubmitted: (text) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('Search: $text')),
+              );
+            },
+          ),
+        ),
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+            itemCount: isLoading ? 5 : cities.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              if (isLoading) {
+                return const BigCityCardSkeleton();
+              }
+              final city = cities[index];
+              return Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: 560,
+                  ), // 480–600
+                  child: VilleCard(
+                    imageUrl: city.imageUrl,
+                    name: city.name,
+                    description: city.description,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => CardExamplePage(city: city.name),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

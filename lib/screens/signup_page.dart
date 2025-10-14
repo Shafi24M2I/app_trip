@@ -77,11 +77,6 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Signup"),
-        automaticallyImplyLeading: true,
-      ),
-      backgroundColor: Colors.amber,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -269,9 +264,11 @@ class _SignUpPageState extends State<SignUpPage> {
                         OutlinedButton(
                           onPressed: _loading
                               ? null
-                              : () => Navigator.pop(context),
-                          child: const Text("I already have an account — Login", style: TextStyle(color: Colors.black),
-                        ),
+                              : () => Navigator.pushNamed(context, '/login'),
+                          child: const Text(
+                            "I already have an account — Login",
+                            style: TextStyle(color: Colors.black),
+                          ),
                         )],
                     ),
                   ),
