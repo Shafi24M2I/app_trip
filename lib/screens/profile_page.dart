@@ -24,19 +24,6 @@ class _ProfilePageState extends State<ProfilePage> {
     return Theme(
       data: localTheme,
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text("Profile"),
-          backgroundColor: Colors.black87,
-          foregroundColor: Colors.white,
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.settings_outlined),
-              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Settings (mock)')),
-              ),
-            ),
-          ],
-        ),
         body: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           children: [

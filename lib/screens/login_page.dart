@@ -155,7 +155,7 @@ class _LoginPageState extends State<LoginPage> {
 
                         OutlinedButton(
                           onPressed: _loading ? null : () {
-                            Navigator.pushNamed(context, '/signup');
+                           // Navigator.pushNamed(context, '/signup');
                           },
                           child: const Text('Create account', style: TextStyle(color: Colors.black),
                         ),

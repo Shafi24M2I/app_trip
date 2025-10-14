@@ -1,16 +1,14 @@
 import 'package:app_trip/firebase_options.dart';
 import 'package:app_trip/screens/home_page.dart';
 import 'package:app_trip/screens/login_page.dart';
-import 'package:app_trip/screens/profile_page.dart';
 import 'package:app_trip/screens/signup_page.dart';
+import 'package:app_trip/screens/profile_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
-Future <void> main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
