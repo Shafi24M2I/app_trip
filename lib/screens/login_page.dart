@@ -1,4 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
+import '../services/auth_service.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -6,6 +9,7 @@ class LoginPage extends StatefulWidget {
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
+
 ///Validation formulaire
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
@@ -24,7 +28,52 @@ class _LoginPageState extends State<LoginPage> {
     _password.dispose();
     super.dispose();
   }
+  Future<void> _doLogin() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() {
+      _loading = true;
+      _message = '';
+    });
 
+    try {
+      await AuthService.instance.signInWithEmail(
+        email: _email.text.trim(),
+        password: _password.text,
+      );
+
+      if (!mounted) return;
+      /// Rentrer dans la homepage
+      Navigator.pop(context);
+    } on FirebaseAuthException catch (e) {
+      final msg = AuthService.instance.parseError(e);
+      if (!mounted) return;
+      setState(() => _message = msg);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _message = 'Error.');
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _forgotPassword() async {
+    final email = _email.text.trim();
+    if (email.isEmpty || !email.contains('@')) {
+      setState(() => _message = 'Enter a valid email address to recover your password.');
+      return;
+    }
+    try {
+      await AuthService.instance.sendPasswordReset(email);
+      if (!mounted) return;
+      setState(() => _message = 'Verify your email to reset your password.');
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      setState(() => _message = AuthService.instance.parseError(e));
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _message = 'Unable to send email right now.');
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -138,7 +187,7 @@ class _LoginPageState extends State<LoginPage> {
                               : () {
                             if (_formKey.currentState!.validate()) {
                               setState(() => _message =
-                              'Integrate Firebase later.');
+                              'Logged in.');
                             }
                           },
                           child: _loading

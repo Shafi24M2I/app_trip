@@ -1,4 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
+import '../services/auth_service.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -10,6 +13,7 @@ class SignUpPage extends StatefulWidget {
 ///Validation formulaire
 class _SignUpPageState extends State<SignUpPage> {
   final _formKey = GlobalKey<FormState>();
+  final _email = TextEditingController();
   final _name = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
@@ -26,6 +30,7 @@ class _SignUpPageState extends State<SignUpPage> {
   ///Pour libérer la mémoire
   @override
   void dispose() {
+    _email.dispose();
     _name.dispose();
     _password.dispose();
     _confirm.dispose();
@@ -34,18 +39,39 @@ class _SignUpPageState extends State<SignUpPage> {
 
   ///Flux du bouton 'Create an account' - _submit()
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    
+    ///Validation du formulaire
+    final valid = _formKey.currentState!.validate();
+    final privacyOk = _acceptedPrivacy;
+    setState(() => _privacyTouched = true);
+
+    if (!valid || !privacyOk) return;
+
     setState(() => _loading = true);
+    try {
+      await AuthService.instance.signUp(
+        email: _email.text.trim(),
+        password: _password.text,
+        fullName: _name.text.trim(),
+      );
 
-    /// Integration Firebase (later)
-    await Future.delayed(const Duration(milliseconds: 600));
-
-    if (!mounted) return;
-    setState(() => _loading = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Signup')),
-    );
-    Navigator.pop(context);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Account created!')),
+      );
+      Navigator.pop(context); /// Retour homepage
+    } on FirebaseAuthException catch (e) {
+      final msg = AuthService.instance.parseError(e);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Erro ao criar conta')),
+      );
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override
@@ -95,6 +121,24 @@ class _SignUpPageState extends State<SignUpPage> {
                             if (v.trim().length < 2) {
                               return 'Name too short';
                             }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 12),
+
+                        ///Email
+                        TextFormField(
+                          controller: _email,
+                          keyboardType: TextInputType.emailAddress,
+                          decoration: const InputDecoration(
+                            labelText: 'E-mail',
+                            border: OutlineInputBorder(),
+                          ),
+                          validator: (v) {
+                            if (v == null || v.trim().isEmpty) {
+                              return 'Insert your email';
+                            }
+                            if (!v.contains('@')) return 'Email invalid';
                             return null;
                           },
                         ),
@@ -237,3 +281,5 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 }
+
+
