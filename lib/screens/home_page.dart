@@ -1,3 +1,5 @@
+import 'package:app_trip/widgets/custom_navigation.dart';
+import 'package:app_trip/widgets/logo.dart';
 import 'package:flutter/material.dart';
 import 'package:app_trip/services/auth_service.dart';
 import 'package:app_trip/screens/page_detail.dart';
@@ -227,10 +229,6 @@ class _HomepageState extends State<Homepage> {
         /// Signup
         const SignUpPage(),
       ][currentPageIndex],
-    return MainLayout(
-      currentIndex: currentPageIndex,
-      onTabSelected: (index) => setState(() => currentPageIndex = index),
-      child: pages[currentPageIndex],
     );
   }
 
