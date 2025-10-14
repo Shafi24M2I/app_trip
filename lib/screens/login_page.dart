@@ -1,3 +1,4 @@
+import 'package:app_trip/screens/home_page.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -52,7 +53,12 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
       setState(() => _message = 'Error.');
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted)
+        setState(() => _loading = false);
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const Homepage(),
+      ));
     }
   }
 
@@ -180,26 +186,24 @@ class _LoginPageState extends State<LoginPage> {
                         FilledButton(
                           style: FilledButton.styleFrom(
                             backgroundColor: Colors.amber,
-                              foregroundColor: Colors.black,
+                            foregroundColor: Colors.black,
                           ),
-                          onPressed: _loading
-                              ? null
-                              : () {
-                            if (_formKey.currentState!.validate()) {
-                              setState(() => _message =
-                              'Logged in.');
-                            }
-                          },
+                          onPressed: _loading ? null : _doLogin,
                           child: _loading
                               ? const SizedBox(
                             height: 20,
                             width: 20,
                             child: CircularProgressIndicator(
-                                strokeWidth: 2, color: Colors.white),
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
                           )
-                              : const Text('Enter', style: TextStyle(fontWeight: FontWeight.bold),
+                              : const Text(
+                            'Enter',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ),
-                        ),
+
                         const SizedBox(height: 8),
 
                         OutlinedButton(

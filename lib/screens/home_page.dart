@@ -1,9 +1,12 @@
+import 'package:app_trip/widgets/custom_navigation.dart';
+import 'package:app_trip/widgets/logo.dart';
+import 'package:flutter/material.dart';
+import 'package:app_trip/services/auth_service.dart';
 import 'package:app_trip/screens/page_detail.dart';
 import 'package:app_trip/screens/profile_page.dart';
 import 'package:app_trip/screens/signup_page.dart';
 import 'package:app_trip/widgets/main_layout.dart';
 import 'package:app_trip/widgets/ville_card.dart';
-import 'package:flutter/material.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -14,8 +17,12 @@ class Homepage extends StatefulWidget {
 
 class _HomepageState extends State<Homepage> {
   int currentPageIndex = 0;
+
   bool isLoading = false;
 
+  final user = AuthService.instance.currentUser;
+
+  /// Liste de villes
   final List<_CityInfo> cities = [
     _CityInfo(
       name: 'Paris',
@@ -57,16 +64,171 @@ class _HomepageState extends State<Homepage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final currentUser = AuthService.instance.currentUser;
+
+    final userName = currentUser?.displayName ??
+        currentUser?.email?.split('@').first ??
+        'Voyageur';
     final pages = [
       _buildHomeContent(),
       const ProfilePage(),
       const SignUpPage(),
     ];
 
-    return MainLayout(
-      currentIndex: currentPageIndex,
-      onTabSelected: (index) => setState(() => currentPageIndex = index),
-      child: pages[currentPageIndex],
+    return Scaffold(
+      bottomNavigationBar: CustomNavigation(
+        selectedIndex: currentPageIndex,
+        onDestinationSelected: (index) {
+          setState(() => currentPageIndex = index);
+        },
+      ),
+      body: <Widget>[
+        Column(
+          children: [
+            /// Header
+            Container(
+              height: 80,
+              color: Colors.amber,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      const SizedBox(height: 70, width: 70, child: Logo()),
+                      const SizedBox(width: 16),
+                      Text(
+                        "Bonjour, $userName ",
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (currentUser != null)
+                    ElevatedButton.icon(
+                      onPressed: () async {
+                        await AuthService.instance.signOut();
+                        if (mounted) {
+                          Navigator.pushNamedAndRemoveUntil(
+                              context, '/login', (_) => false);
+                        }
+                      },
+                      icon: const Icon(Icons.logout, size: 18),
+                      label: const Text("Logout"),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.black87,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
+                    )
+                  else
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() => currentPageIndex = 2);
+                        Navigator.pushNamed(context, '/login');
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.black87,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 12,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
+                      child: const Text(
+                        "Login",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+
+            /// Searchbar
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              child: SearchAnchor(
+                builder: (BuildContext context, SearchController controller) {
+                  return SearchBar(
+                    controller: controller,
+                    hintText: "Search...",
+                    leading: const Icon(Icons.search),
+                    padding: const WidgetStatePropertyAll(
+                      EdgeInsets.symmetric(horizontal: 16),
+                    ),
+                    onTap: controller.openView,
+                    onChanged: (_) => controller.openView(),
+                    onSubmitted: (text) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Search: $text')),
+                      );
+                      controller.closeView(text);
+                    },
+                  );
+                },
+                suggestionsBuilder: (context, controller) => const <Widget>[],
+              ),
+            ),
+
+            const SizedBox(height: 14),
+
+            /// Liste de villes
+            Expanded(
+              child: ListView.separated(
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                itemCount: isLoading ? 5 : cities.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  if (isLoading) {
+                    return const BigCityCardSkeleton();
+                  }
+                  final city = cities[index];
+                  return Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 560),
+                      child: VilleCard(
+                        imageUrl: city.imageUrl,
+                        name: city.name,
+                        description: city.description,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => CardExamplePage(city: city.name),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+
+        /// Profile
+        const ProfilePage(),
+
+        /// Signup
+        const SignUpPage(),
+      ][currentPageIndex],
     );
   }
 
