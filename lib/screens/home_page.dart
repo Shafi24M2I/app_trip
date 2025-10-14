@@ -1,10 +1,11 @@
+import 'package:flutter/material.dart';
+import 'package:app_trip/services/auth_service.dart';
 import 'package:app_trip/screens/page_detail.dart';
 import 'package:app_trip/screens/profile_page.dart';
 import 'package:app_trip/screens/signup_page.dart';
 import 'package:app_trip/widgets/custom_navigation.dart';
 import 'package:app_trip/widgets/logo.dart';
 import 'package:app_trip/widgets/ville_card.dart';
-import 'package:flutter/material.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -15,8 +16,9 @@ class Homepage extends StatefulWidget {
 
 class _HomepageState extends State<Homepage> {
   int currentPageIndex = 0;
-
   bool isLoading = false;
+
+  final user = AuthService.instance.currentUser;
 
   /// Liste de villes
   final List<_CityInfo> cities = [
@@ -24,50 +26,54 @@ class _HomepageState extends State<Homepage> {
       name: 'Paris',
       description: 'Arte, gastronomia e a icônica Torre Eiffel.',
       imageUrl:
-          'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200',
+      'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200',
     ),
     _CityInfo(
       name: 'Tokyo',
       description: 'Futurista e tradicional: templos e cultura pop.',
       imageUrl:
-          'https://images.unsplash.com/photo-1549693578-d683be217e58?w=1200',
+      'https://images.unsplash.com/photo-1549693578-d683be217e58?w=1200',
     ),
     _CityInfo(
       name: 'New York',
       description: 'Times Square, Central Park e muita energia.',
       imageUrl:
-          'https://images.unsplash.com/photo-1549924231-f129b911e442?w=1200',
+      'https://images.unsplash.com/photo-1549924231-f129b911e442?w=1200',
     ),
     _CityInfo(
       name: 'Rio de Janeiro',
       description: 'Praias, Pão de Açúcar e Cristo Redentor.',
       imageUrl:
-          'https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=1200',
+      'https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=1200',
     ),
     _CityInfo(
       name: 'Rome',
       description: 'Coliseu, história e sabores italianos.',
       imageUrl:
-          'https://images.unsplash.com/photo-1509537256240-cc5f3673c9ff?w=1200',
+      'https://images.unsplash.com/photo-1509537256240-cc5f3673c9ff?w=1200',
     ),
     _CityInfo(
       name: 'Sydney',
       description: 'Opera House, praias e lifestyle australiano.',
       imageUrl:
-          'https://images.unsplash.com/photo-1506482913430-8b6d6f3087c1?w=1200',
+      'https://images.unsplash.com/photo-1506482913430-8b6d6f3087c1?w=1200',
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final currentUser = AuthService.instance.currentUser;
+
+    final userName = currentUser?.displayName ??
+        currentUser?.email?.split('@').first ??
+        'Voyageur';
 
     return Scaffold(
       bottomNavigationBar: CustomNavigation(
         selectedIndex: currentPageIndex,
         onDestinationSelected: (index) {
           setState(() => currentPageIndex = index);
-          print(index);
         },
       ),
       body: <Widget>[
@@ -75,58 +81,79 @@ class _HomepageState extends State<Homepage> {
           children: [
             /// Header
             Container(
-              height: 75,
+              height: 80,
               color: Colors.amber,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Row(
-                    children: const [
-                      SizedBox(height: 70, width: 70, child: Logo()),
-                      SizedBox(width: 16),
+                    children: [
+                      const SizedBox(height: 70, width: 70, child: Logo()),
+                      const SizedBox(width: 16),
                       Text(
-                        "I love travel",
-                        style: TextStyle(
+                        "Bonjour, $userName ",
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
                           color: Colors.black87,
                         ),
                       ),
-                      SizedBox(width: 8),
-                      Icon(Icons.favorite, color: Colors.black87),
                     ],
                   ),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        currentPageIndex = 2;
+                  if (currentUser != null)
+                    ElevatedButton.icon(
+                      onPressed: () async {
+                        await AuthService.instance.signOut();
+                        if (mounted) {
+                          Navigator.pushNamedAndRemoveUntil(
+                              context, '/login', (_) => false);
+                        }
+                      },
+                      icon: const Icon(Icons.logout, size: 18),
+                      label: const Text("Logout"),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.black87,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 10,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
+                    )
+                  else
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() => currentPageIndex = 2);
                         Navigator.pushNamed(context, '/login');
-                      });
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black87,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 12,
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.black87,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 12,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
                       ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
+                      child: const Text(
+                        "Login",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                    child: const Text(
-                      "Login",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
                 ],
               ),
             ),
-            // Searchbar
+
+            /// Searchbar
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
               child: SearchAnchor(
@@ -151,6 +178,7 @@ class _HomepageState extends State<Homepage> {
                 suggestionsBuilder: (context, controller) => const <Widget>[],
               ),
             ),
+
             const SizedBox(height: 14),
 
             /// Liste de villes
@@ -166,9 +194,7 @@ class _HomepageState extends State<Homepage> {
                   final city = cities[index];
                   return Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: 560,
-                      ), // 480–600
+                      constraints: const BoxConstraints(maxWidth: 560),
                       child: VilleCard(
                         imageUrl: city.imageUrl,
                         name: city.name,
@@ -191,10 +217,10 @@ class _HomepageState extends State<Homepage> {
         ),
 
         /// Profile
-        ProfilePage(),
+        const ProfilePage(),
 
         /// Signup
-        SignUpPage(),
+        const SignUpPage(),
       ][currentPageIndex],
     );
   }
