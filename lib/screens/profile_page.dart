@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/auth_service.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -20,25 +21,35 @@ class _ProfilePageState extends State<ProfilePage> {
     final localTheme = base.copyWith(
       brightness: _darkMode ? Brightness.dark : Brightness.light,
     );
-
+    final user = AuthService.instance.currentUser;
     return Theme(
       data: localTheme,
       child: Scaffold(
         body: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          children: [
+          children: <Widget>[
             const SizedBox(height: 16),
-            const Center(
-              child: ProfilePic(image: "https://i.postimg.cc/cCsYDjvj/user-2.png"),
+            Center(
+              child: ProfilePic(
+                image:
+                    user?.photoURL ??
+                    "https://i.postimg.cc/cCsYDjvj/user-2.png",
+              ),
             ),
             const SizedBox(height: 8),
-            Text("Annette Black",
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              user?.displayName ?? user?.email?.split('@').first ?? 'Guest',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 4),
-            Text("@annette.me",
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.black54)),
+            Text(
+              user?.email ?? '',
+              textAlign: TextAlign.center,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: Colors.black54),
+            ),
 
             const SizedBox(height: 24),
             const Divider(),
@@ -68,7 +79,10 @@ class _ProfilePageState extends State<ProfilePage> {
                         title: const Text('Edit profile'),
                         content: const Text('Mock functionality for now.'),
                         actions: [
-                          TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK')),
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text('OK'),
+                          ),
                         ],
                       ),
                     ),
@@ -77,7 +91,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
 
-            ///Permssions
+            ///Permissions
             const SizedBox(height: 12),
             Card(
               child: Column(
@@ -85,9 +99,13 @@ class _ProfilePageState extends State<ProfilePage> {
                   ListTile(
                     leading: const Icon(Icons.location_on_outlined),
                     title: const Text('Location (GPS)'),
-                    subtitle: Text(_gpsGranted ? 'Accepted (mock)' : 'Denied (mock)'),
+                    subtitle: Text(
+                      _gpsGranted ? 'Accepted (mock)' : 'Denied (mock)',
+                    ),
                     trailing: TextButton(
-                      style: TextButton.styleFrom(foregroundColor: Colors.black),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.black,
+                      ),
                       onPressed: () {
                         setState(() => _gpsGranted = !_gpsGranted); // mock
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -101,11 +119,17 @@ class _ProfilePageState extends State<ProfilePage> {
                   ListTile(
                     leading: const Icon(Icons.photo_camera_outlined),
                     title: const Text('Camera'),
-                    subtitle: Text(_cameraGranted ? 'Accepted (mock)' : 'Denied (mock)'),
+                    subtitle: Text(
+                      _cameraGranted ? 'Accepted (mock)' : 'Denied (mock)',
+                    ),
                     trailing: TextButton(
-                      style: TextButton.styleFrom(foregroundColor: Colors.black),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.black,
+                      ),
                       onPressed: () {
-                        setState(() => _cameraGranted = !_cameraGranted); // mock
+                        setState(
+                          () => _cameraGranted = !_cameraGranted,
+                        ); // mock
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(content: Text('Open settings (mock)')),
                         );
@@ -120,11 +144,16 @@ class _ProfilePageState extends State<ProfilePage> {
             /// Logout
             const SizedBox(height: 24),
             FilledButton.tonal(
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Logout (mock)')),
-                );
-                /// Insérer FirebaseAuth.instance.signOut();
+              onPressed: () async {
+                await AuthService.instance.signOut();
+
+                if (context.mounted) {
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    '/login',
+                    (route) => false,
+                  );
+                }
               },
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -133,6 +162,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: const Text('Logout'),
             ),
+
             const SizedBox(height: 24),
           ],
         ),
@@ -153,7 +183,7 @@ class ProfilePic extends StatelessWidget {
   Widget build(BuildContext context) {
     final borderColor =
         Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.08) ??
-            Colors.black12;
+        Colors.black12;
     return Container(
       padding: const EdgeInsets.all(16.0),
       margin: const EdgeInsets.symmetric(vertical: 16.0),
@@ -167,7 +197,7 @@ class ProfilePic extends StatelessWidget {
           CircleAvatar(radius: 50, backgroundImage: NetworkImage(image)),
           InkWell(
             onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Change photo (mock)')),
+              const SnackBar(content: Text('Change photo')),
             ),
             child: CircleAvatar(
               radius: 13,
