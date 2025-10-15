@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class CardExamplePage extends StatelessWidget {
   final String city;
@@ -30,7 +32,7 @@ class _ReviewCardState extends State<ReviewCard> {
   final TextEditingController _commentController = TextEditingController();
   final List<Map<String, dynamic>> _reviews = [];
 
-  void _submitReview() {
+  void _submitReview() async {
     String commentaire = _commentController.text.trim();
     if (_rating == 0 || commentaire.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -39,18 +41,50 @@ class _ReviewCardState extends State<ReviewCard> {
       return;
     }
 
-    FocusScope.of(context).unfocus(); // Ferme le clavier
+    FocusScope.of(context).unfocus();
+
+    try {
+      await FirebaseFirestore.instance.collection('reviews').add({
+        'city': widget.city,
+        'rating': _rating,
+        'comment': commentaire,
+        'timestamp': FieldValue.serverTimestamp(),
+      });
+
+      setState(() {
+        _reviews.add({"rating": _rating, "comment": commentaire});
+        _commentController.clear();
+        _rating = 0;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Thank you for your feedback!")),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Error saving review: $e")),
+      );
+    }
+  }
+  void _loadReviews() async {
+    final snapshot = await FirebaseFirestore.instance
+        .collection('reviews')
+        .where('city', isEqualTo: widget.city)
+        .orderBy('timestamp', descending: true)
+        .get();
 
     setState(() {
-      _reviews.add({"rating": _rating, "comment": commentaire});
-      _commentController.clear();
-      _rating = 0;
+      _reviews.clear();
+      _reviews.addAll(snapshot.docs.map((doc) => doc.data()).toList());
     });
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text("Thank you for your feedback !")),
-    );
   }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadReviews();
+  }
+
 
   double _averageRating() {
     if (_reviews.isEmpty) return 0.0;
