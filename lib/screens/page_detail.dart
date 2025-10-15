@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -30,9 +29,22 @@ class ReviewCard extends StatefulWidget {
 class _ReviewCardState extends State<ReviewCard> {
   int _rating = 0;
   final TextEditingController _commentController = TextEditingController();
-  final List<Map<String, dynamic>> _reviews = [];
 
-  void _submitReview() async {
+  /// Collection pour chaque ville
+  late final CollectionReference<Map<String, dynamic>> _reviewsRef;
+
+  @override
+  void initState() {
+    super.initState();
+    /// Cache local
+    FirebaseFirestore.instance.settings = const Settings(persistenceEnabled: true);
+    _reviewsRef = FirebaseFirestore.instance
+        .collection('cities')
+        .doc(widget.city)
+        .collection('reviews');
+  }
+
+  Future<void> _submitReview() async {
     String commentaire = _commentController.text.trim();
     if (_rating == 0 || commentaire.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -41,21 +53,15 @@ class _ReviewCardState extends State<ReviewCard> {
       return;
     }
 
-    FocusScope.of(context).unfocus();
-
     try {
-      await FirebaseFirestore.instance.collection('reviews').add({
-        'city': widget.city,
+      await _reviewsRef.add({
         'rating': _rating,
         'comment': commentaire,
         'timestamp': FieldValue.serverTimestamp(),
       });
 
-      setState(() {
-        _reviews.add({"rating": _rating, "comment": commentaire});
-        _commentController.clear();
-        _rating = 0;
-      });
+      _commentController.clear();
+      setState(() => _rating = 0);
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Thank you for your feedback!")),
@@ -66,52 +72,17 @@ class _ReviewCardState extends State<ReviewCard> {
       );
     }
   }
-  void _loadReviews() async {
-    final snapshot = await FirebaseFirestore.instance
-        .collection('reviews')
-        .where('city', isEqualTo: widget.city)
-        .orderBy('timestamp', descending: true)
-        .get();
-
-    setState(() {
-      _reviews.clear();
-      _reviews.addAll(snapshot.docs.map((doc) => doc.data()).toList());
-    });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _loadReviews();
-  }
-
-
-  double _averageRating() {
-    if (_reviews.isEmpty) return 0.0;
-    double sum = _reviews.fold(0.0, (total, item) => total + item["rating"]);
-    return sum / _reviews.length;
-  }
 
   String getCityImage(String city) {
     final Map<String, String> cityImages = {
-      'Paris': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Tokyo': 'https://images.unsplash.com/photo-1549693578-d683be217e58?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'New York': 'https://images.unsplash.com/photo-1549924231-f129b911e442?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Rio de Janeiro': 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Rome': 'https://images.unsplash.com/photo-1509537256240-cc5f3673c9ff?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Sydney': 'https://images.unsplash.com/photo-1506482913430-8b6d6f3087c1?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Barcelona': 'https://images.unsplash.com/photo-1504198453319-5ce911bafcde?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'London': 'https://images.unsplash.com/photo-1535916707207-2a45a6c4f89e?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Los Angeles': 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Dubai': 'https://images.unsplash.com/photo-1504280390367-361c6d9f38b0?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Bangkok': 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Lisbon': 'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Buenos Aires': 'https://images.unsplash.com/photo-1516035069371-29a1b2189c82?crop=entropy&cs=tinysrgb&fit=max&w=640',
-      'Cape Town': 'https://images.unsplash.com/photo-1506973035872-a4e13bc31439?crop=entropy&cs=tinysrgb&fit=max&w=640'
+      'Paris': 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=640&q=80',
+      'Tokyo': 'https://images.unsplash.com/photo-1549693578-d683be217e58?auto=format&fit=crop&w=640&q=80',
+      'New York': 'https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=640&q=80',
+      'Rio de Janeiro': 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=640&q=80',
     };
 
     return cityImages[city] ??
-        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?crop=entropy&cs=tinysrgb&fit=max&w=640';
+        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=80';
   }
 
   Widget buildStars(int rating, {double size = 20}) {
@@ -132,11 +103,13 @@ class _ReviewCardState extends State<ReviewCard> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
-        children: [ Card(
-            color:Colors.white,
+        children: [
+          Card(
+            color: Colors.white,
             margin: const EdgeInsets.all(15),
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15)),
+              borderRadius: BorderRadius.circular(15),
+            ),
             elevation: 8,
             clipBehavior: Clip.hardEdge,
             child: Padding(
@@ -149,21 +122,15 @@ class _ReviewCardState extends State<ReviewCard> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    "Discover ${widget.city} !",
+                    "Discover ${widget.city}!",
                     style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.bold),
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 10),
-                  if (_reviews.isNotEmpty)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        buildStars(_averageRating().round()),
-                        const SizedBox(width: 10),
-                        Text("${_averageRating().toStringAsFixed(
-                            1)} / 5 (${_reviews.length} avis)"),
-                      ],
-                    ),
+
+                  /// Notes
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(5, (index) {
@@ -180,6 +147,8 @@ class _ReviewCardState extends State<ReviewCard> {
                       );
                     }),
                   ),
+
+                  /// Commentaires
                   TextField(
                     controller: _commentController,
                     decoration: const InputDecoration(
@@ -189,34 +158,63 @@ class _ReviewCardState extends State<ReviewCard> {
                     maxLines: 2,
                   ),
                   const SizedBox(height: 10),
+
+                  /// Button send
                   ElevatedButton(
                     onPressed: _submitReview,
                     style: ElevatedButton.styleFrom(
-    backgroundColor: Colors.amber,
-    foregroundColor: Colors.black),
+                      backgroundColor: Colors.amber,
+                      foregroundColor: Colors.black,
+                    ),
                     child: const Text("Send"),
                   ),
-    ],
+                ],
               ),
             ),
-        ), if (_reviews.isNotEmpty) ...[
-        const Text(
-              "Avis des utilisateurs :",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: _reviews.length,
-              itemBuilder: (context, index) {
-                final review = _reviews[index];
-                return ListTile(
-                  leading: buildStars(review["rating"], size: 20),
-                  title: Text(review["comment"]),
+          ),
+
+          /// Pour montrer les commentaires
+          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+            stream: _reviewsRef.orderBy('timestamp', descending: true).snapshots(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return const Padding(
+                  padding: EdgeInsets.all(16.0),
+                  child: CircularProgressIndicator(),
                 );
-              },
-            ),
-          ],
+              }
+
+              if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                return const Padding(
+                  padding: EdgeInsets.all(16.0),
+                  child: Text("No reviews yet."),
+                );
+              }
+
+              final reviews = snapshot.data!.docs;
+
+              return Column(
+                children: [
+                  const Text(
+                    "User reviews:",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: reviews.length,
+                    itemBuilder: (context, index) {
+                      final review = reviews[index].data();
+                      return ListTile(
+                        leading: buildStars(review["rating"], size: 20),
+                        title: Text(review["comment"]),
+                      );
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
