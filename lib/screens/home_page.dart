@@ -27,40 +27,60 @@ class _HomepageState extends State<Homepage> {
     _CityInfo(
       name: 'Paris',
       description: 'Arte, gastronomia e a icônica Torre Eiffel.',
-      imageUrl:
-      'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200',
+      imageUrl: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=640&q=80',
     ),
     _CityInfo(
       name: 'Tokyo',
       description: 'Futurista e tradicional: templos e cultura pop.',
-      imageUrl:
-      'https://images.unsplash.com/photo-1549693578-d683be217e58?w=1200',
+      imageUrl: 'https://images.unsplash.com/photo-1549693578-d683be217e58?auto=format&fit=crop&w=640&q=80',
     ),
     _CityInfo(
       name: 'New York',
       description: 'Times Square, Central Park e muita energia.',
-      imageUrl:
-      'https://images.unsplash.com/photo-1549924231-f129b911e442?w=1200',
+      imageUrl: 'https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=640&q=80',
     ),
     _CityInfo(
       name: 'Rio de Janeiro',
       description: 'Praias, Pão de Açúcar e Cristo Redentor.',
-      imageUrl:
-      'https://images.unsplash.com/photo-1509395176047-4a66953fd231?w=1200',
-    ),
-    _CityInfo(
-      name: 'Rome',
-      description: 'Coliseu, história e sabores italianos.',
-      imageUrl:
-      'https://images.unsplash.com/photo-1509537256240-cc5f3673c9ff?w=1200',
+      imageUrl: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=640&q=80', // ✅ nouvelle image
     ),
     _CityInfo(
       name: 'Sydney',
       description: 'Opera House, praias e lifestyle australiano.',
-      imageUrl:
-      'https://images.unsplash.com/photo-1506482913430-8b6d6f3087c1?w=1200',
+      imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=80', // ✅ nouvelle image
+    ),
+    _CityInfo(
+      name: 'San Francisco',
+      description: 'Golden Gate, colinas e clima descontraído.',
+      imageUrl: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=640&q=80',
+    ),
+    _CityInfo(
+      name: 'Bangkok',
+      description: 'Templos, mercados e vida noturna vibrante.',
+      imageUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=640&q=80', // ✅ nouvelle image
+    ),
+    _CityInfo(
+      name: 'Cape Town',
+      description: 'Montanhas, praias e vinhedos.',
+      imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=80', // ✅ ok
+    ),
+    _CityInfo(
+      name: 'Singapore',
+      description: 'Cidade moderna, jardins e Marina Bay.',
+      imageUrl: 'https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=640&q=80',
+    ),
+    _CityInfo(
+      name: 'Los Angeles',
+      description: 'Hollywood, praias e lifestyle americano.',
+      imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=80',
+    ),
+    _CityInfo(
+      name: 'Seoul',
+      description: 'Tecnologia, palácios e cultura pop.',
+      imageUrl: 'https://images.unsplash.com/photo-1549693578-d683be217e58?auto=format&fit=crop&w=640&q=80',
     ),
   ];
+
 
   @override
   Widget build(BuildContext context) {
