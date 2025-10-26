@@ -13,7 +13,7 @@ class Logo extends StatelessWidget {
         height: 75,
         width: 75,
         fit: BoxFit.cover,
-        image: AssetImage("logo.png"),
+        image: AssetImage("assets/logo.png"),
       ),
     );
   }
